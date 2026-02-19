@@ -33,7 +33,8 @@ async fn main() {
         .route("/dns-query", get(doh_get).post(doh_post))
         .with_state(Arc::new(state));
 
-    let addr: SocketAddr = "127.0.0.1:3000".parse().unwrap();
+    let addr: SocketAddr = "0.0.0.0:3000".parse().unwrap();
+
     info!("Personal DoH proxy listening on http://{}/dns-query", addr);
 
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
